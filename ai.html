@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hallmark Movie Generater</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 60px;
+        background-color: rgb(166, 247, 166);
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    #output {
+        margin: 20px auto;
+        padding: 20px;
+        width: 40%;
+        background: whitesmoke;
+        border-radius: 10px;
+        font-size: 20px;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        background: whitesmoke;
+        color: black;
+        margin: 5px;
+    }
+
+    button:hover {
+        background: red;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Hallmark Movie Generater</h1>
+
+<div id="output">Click generate to pick a movie</div>
+
+<button onclick="generatePhrase()">Generate Movie</button>
+
+<script>
+const movies = [
+"A Christmas Love Story - 2019",
+"Love Takes Flight - 2019",
+"Christmas Everlasting - 2018",
+"The Beach House - 2018",
+"The Christmas Train - 2017",
+"Love Locks - 2017",
+"A Heavenly Christmas - 2016",
+"Just in Time for Christmas - 2015",
+"Away & Back - 2015",
+"One Christmas Eve - 2014",
+"In My Dreams - 2014",
+"Christmas in Conway - 2013",
+"Remember Sunday - 2013",
+"The Makeover - 2013",
+"Christmas with Holly - 2012",
+"Firelight - 2012",
+"A Smile as Big as the Moon - 2012",
+"Have a Little Faith - 2011",
+"Beyond the Blackboard - 2011",
+"The Lost Valentine - 2011",
+"November Christmas - 2010",
+"When Love Is Not Enough: The Lois Wilson Story - 2010",
+"Front of the Class - 2010",
+
+"A Dog Named Christmas - 2009",
+"The Courageous Heart of Irena Sendler - 2009",
+"Loving Leah - 2009",
+"Front of the Class - 2008",
+"Sweet Nothing In My Ear - 2008",
+"The Russell Girl - 2008",
+"Pictures of Hollis Woods - 2007",
+"Crossroads: A Story of Forgiveness - 2007",
+"The Valley of Light - 2007",
+"Candles on Bay Street - 2006",
+"In From the Night - 2006",
+"The Water Is Wide - 2006",
+"Silver Bells - 2005",
+"Riding the Bus with My Sister - 2005",
+"The Magic of Ordinary Days - 2005",
+"Back When We Were Grownups - 2004",
+"Plainsong - 2004",
+"The Blackwater Lightship - 2004",
+"Fallen Angel - 2003",
+"A Painted House - 2003",
+"Brush With Fate - 2003",
+"The Locket - 2002",
+"Little John - 2002",
+"My Sister's Keeper - 2002",
+"The Seventh Stream - 2001",
+"In Love and War - 2001",
+"Follow the Stars Home - 2001",
+"The Flamingo Rising - 2001",
+"The Runaway - 2000",
+"The Lost Child - 2000",
+"Cupid & Cate - 2000",
+"Missing Pieces - 2000",
+
+"A Season for Miracles - 1999",
+"Sarah, Plain & Tall: Winter's End - 1999",
+"Durango - 1999",
+"Night Ride Home - 1999",
+"Grace & Glorie - 1998",
+"Saint Maybe - 1998",
+"The Echo of Thunder - 1998",
+"The Love Letter - 1998",
+"Ellen Foster - 1997",
+"What the Deaf Man Heard - 1997",
+"Rose Hill - 1997",
+"Old Man - 1997",
+"The Summer of Ben Tyler - 1997",
+"Calm at Sunset - 1996",
+"Harvest of Fire - 1996",
+"The Boys Next Door - 1996",
+"Journey - 1995",
+"Redwood Curtain - 1995",
+"The Piano Lesson - 1995",
+"The Return of the Native - 1994",
+"A Place for Annie - 1994",
+"Breathing Lessons - 1994",
+"To Dance With the White Dog - 1993",
+"Blind Spot - 1993",
+"Skylark - 1993",
+"An American Story - 1992",
+"Miss Rose White - 1992",
+"One Against the Wind - 1991",
+"Shadow of a Doubt - 1991",
+"Sarah, Plain and Tall - 1991",
+"Decoration Day - 1990",
+"Caroline? - 1990",
+"Face to Face - 1990",
+
+"The Shell Seekers - 1989",
+"My Name is Bill W. - 1989",
+"Home Fires Burning - 1989",
+"The Tenth Man - 1988",
+"April Morning - 1988",
+"Stones for Ibarra - 1988",
+"Foxfire - 1987",
+"The Secret Garden - 1987",
+"Pack of Lies - 1987",
+"The Room Upstairs - 1987",
+"Promise - 1986",
+"Resting Place - 1986",
+"Love is Never Silent - 1985",
+"The Corsican Brothers - 1985",
+"Camille - 1984",
+"The Master of Ballantrae - 1984",
+"The Winter of Our Discontent - 1983",
+"Thursday's Child - 1983",
+"Witness for the Prosecution - 1982",
+"The Hunchback of Notre Dame - 1982",
+"The Marva Collins Story - 1981",
+"Casey Stengel - 1981",
+"Dear Liar - 1981",
+"Mister Lincoln - 1981",
+"A Tale of Two Cities - 1980",
+"Gideon's Trumpet - 1980",
+
+"Aunt Mary - 1979",
+"All Quiet on the Western Front - 1979",
+"Beauty and the Beast - 1979",
+"Stubby Pringles Christmas - 1978",
+"Fame - 1978",
+"Return Engagement - 1978",
+"Taxi!!! - 1978",
+"Have I Got a Christmas For You - 1977",
+"The Court Martial of George Armstrong Custer - 1977",
+"The Last Hurrah - 1977",
+"Emily, Emily - 1977",
+"Peter Pan - 1976",
+"Beauty and the Beast - 1976",
+"The Disappearance of Aimee - 1976",
+"Truman At Potsdam - 1976",
+"Caesar and Cleopatra - 1976",
+"The Rivalry - 1975",
+"Valley Forge - 1975",
+"Eric - 1975",
+"All Creatures Great & Small - 1975",
+"The Gathering Storm - 1974",
+"Brief Encounter - 1974",
+"Crown Matrimonial - 1974",
+"The Country Girl - 1974",
+"The Borrowers - 1973",
+"Lisa, Bright & Dark - 1973",
+"The Small Miracle - 1973",
+"You’re A Good Man, Charlie Brown - 1973",
+"The Man Who Came To Dinner - 1972",
+"The Hands of Cormac Joyce - 1972",
+"Harvey - 1972",
+"Love! Love! Love! - 1972",
+"All The Way Home - 1971",
+"The Snow Goose - 1971",
+"Gideon - 1971",
+"The Price - 1971",
+"Hamlet - 1970",
+"Neither Are We Enemies - 1970",
+"A Storm In Summer - 1970"
+];
+
+function generatePhrase() {
+    const randomIndex = Math.floor(Math.random() * movies.length);
+    document.getElementById("output").innerText = movies[randomIndex];
+}
+</script>
+
+</body>
+</html>
